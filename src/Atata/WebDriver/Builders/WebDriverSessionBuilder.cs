@@ -476,8 +476,10 @@ public class WebDriverSessionBuilder : WebSessionBuilder<WebDriverSession, WebDr
     {
         base.OnClone(copy);
 
-        copy.DriverFactories = [.. DriverFactories
-            .Select(x => x is ICloneable cloneable ? (IWebDriverFactory)cloneable.Clone() : x)];
+        copy.DriverFactories = [
+            .. DriverFactories
+            .Select(x => x is ICloneable cloneable ? (IWebDriverFactory)cloneable.Clone() : x)
+        ];
 
         if (DriverFactoryToUse is not null)
         {
@@ -486,8 +488,8 @@ public class WebDriverSessionBuilder : WebSessionBuilder<WebDriverSession, WebDr
             copy.DriverFactoryToUse = indexOfDriverFactoryToUse != -1
                 ? copy.DriverFactories[indexOfDriverFactoryToUse]
                 : DriverFactoryToUse is ICloneable cloneable
-                    ? (IWebDriverFactory)cloneable.Clone() :
-                    DriverFactoryToUse;
+                    ? (IWebDriverFactory)cloneable.Clone()
+                    : DriverFactoryToUse;
         }
 
         copy.Screenshots = Screenshots.CloneFor(copy);

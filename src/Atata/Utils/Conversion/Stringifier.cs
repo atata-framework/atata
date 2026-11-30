@@ -60,8 +60,8 @@ public static class Stringifier
 
         return itemStringValues.Any(x => x.Contains('\n')
             || itemStringValues.Sum(x => x.Length) + (itemStringValues.Length * 2) > EnumerableSingleLinePresentationMaxLength)
-            ? $"[{Environment.NewLine}{string.Join($",{Environment.NewLine}", itemStringValues.Select(AddIndent))}{Environment.NewLine}]"
-            : $"[{string.Join(", ", itemStringValues)}]";
+                ? $"[{Environment.NewLine}{string.Join($",{Environment.NewLine}", itemStringValues.Select(AddIndent))}{Environment.NewLine}]"
+                : $"[{string.Join(", ", itemStringValues)}]";
     }
 
     public static string ToString(Expression expression) =>
@@ -130,10 +130,12 @@ public static class Stringifier
             properties = properties.Where(
                 x => excludeBaseType.IsAssignableFrom(x.DeclaringType) && x.DeclaringType != excludeBaseType);
 
-        string[] propertyStrings = [.. from prop in properties
-                                       let val = prop.GetValue(value)
-                                       where TakeValueForSimpleStructuredForm(val)
-                                       select $"{prop.Name}={ToString(val)}"];
+        string[] propertyStrings = [
+            .. from prop in properties
+               let val = prop.GetValue(value)
+               where TakeValueForSimpleStructuredForm(val)
+               select $"{prop.Name}={ToString(val)}"
+        ];
 
         string simplifiedTypeName = ResolveSimplifiedTypeName(valueType);
 

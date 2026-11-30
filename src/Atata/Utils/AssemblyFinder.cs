@@ -66,11 +66,13 @@ public static class AssemblyFinder
         {
             Regex regex = new(assemblyNamePattern);
 
-            return [.. allAssemblies.Where(x =>
-            {
-                string? name = x.GetName().Name;
-                return name is not null && regex.IsMatch(name);
-            })];
+            return [
+                .. allAssemblies.Where(x =>
+                    {
+                        string? name = x.GetName().Name;
+                        return name is not null && regex.IsMatch(name);
+                    })
+            ];
         }
     }
 }

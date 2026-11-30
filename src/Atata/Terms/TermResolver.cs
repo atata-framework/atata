@@ -344,6 +344,7 @@ public static class TermResolver
         }
     }
 
+    [SuppressMessage("StyleCop.CSharp.ReadabilityRules", "SA1143:Conditional expressions must be formatted consistently")]
     private static string[] GetIndividualEnumTerms(Enum value, TermAttribute? termAttribute, ITermSettings? termSettings, CultureInfo culture)
     {
         string[] values = termAttribute?.Values?.Length > 0

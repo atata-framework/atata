@@ -132,8 +132,8 @@ public static class TypeFinder
                 bool match = currentType is null
                     ? false
                     : typeName.Contains(GenericTypeSeparator)
-                    ? currentType.Name.Equals(typeName, StringComparison.OrdinalIgnoreCase)
-                    : CreateRegexForNameConsideringGeneric(typeName).IsMatch(currentType.Name);
+                        ? currentType.Name.Equals(typeName, StringComparison.OrdinalIgnoreCase)
+                        : CreateRegexForNameConsideringGeneric(typeName).IsMatch(currentType.Name);
 
                 if (!match)
                     return false;

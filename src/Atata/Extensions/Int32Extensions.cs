@@ -12,10 +12,13 @@ internal static class Int32Extensions
         {
             int unitDigit = number % 10;
 
-            ending = unitDigit == 1 ? "st"
-                : unitDigit == 2 ? "nd"
-                : unitDigit == 3 ? "rd"
-                : ending;
+            ending = unitDigit == 1
+                ? "st"
+                : unitDigit == 2
+                    ? "nd"
+                    : unitDigit == 3
+                        ? "rd"
+                        : ending;
         }
 
         return $"{number}{ending}";

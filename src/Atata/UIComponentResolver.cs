@@ -515,10 +515,10 @@ public static class UIComponentResolver
         component is IUIComponent<TOwner> uiComponent
             ? uiComponent.ComponentFullName
             : component is UIComponentPart<TOwner> uiComponentPart
-            ? $"{uiComponentPart.Component.ComponentFullName} {uiComponentPart.ComponentPartName}"
-            : component is IObjectProvider<object, TOwner> objectProvider
-            ? objectProvider.ProviderName
-            : null;
+                ? $"{uiComponentPart.Component.ComponentFullName} {uiComponentPart.ComponentPartName}"
+                : component is IObjectProvider<object, TOwner> objectProvider
+                    ? objectProvider.ProviderName
+                    : null;
 
     public static ControlDefinitionAttribute GetControlDefinition(Type type) =>
         GetClassAttributes(type).OfType<ControlDefinitionAttribute>().FirstOrDefault() ?? new ControlDefinitionAttribute();

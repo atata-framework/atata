@@ -42,7 +42,9 @@ public static class UriUtils
         if (!string.IsNullOrWhiteSpace(relativeUri))
         {
             bool baseUriEndsWithSlash = baseUri.Length > 0 && baseUri[^1] == '/';
-            bool relativeUriStartsWithSlash = relativeUri![0] == '/';
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+            bool relativeUriStartsWithSlash = relativeUri[0] == '/';
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
 
             if (baseUriEndsWithSlash && relativeUriStartsWithSlash)
                 fullUrl += relativeUri[1..];
@@ -72,5 +74,7 @@ public static class UriUtils
     }
 
     internal static bool IsUrlHasPath(string? url) =>
-        !string.IsNullOrWhiteSpace(url) && url![0] is not ('?' or '&' or ';' or '#');
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+        !string.IsNullOrWhiteSpace(url) && url[0] is not ('?' or '&' or ';' or '#');
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
 }

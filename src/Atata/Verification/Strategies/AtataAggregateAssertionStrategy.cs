@@ -19,7 +19,8 @@ public sealed class AtataAggregateAssertionStrategy : IAggregateAssertionStrateg
         {
             AssertionResult[] failedResults = [
                 .. context.GetAndClearPendingFailureAssertionResults(),
-                AssertionResult.ForException(exception)];
+                AssertionResult.ForException(exception)
+            ];
 
             throw VerificationUtils.CreateAggregateAssertionException(context, failedResults);
         }
