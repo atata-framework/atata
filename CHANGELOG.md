@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-04
+
 ### Changed
 
 - Upgrade Selenium.WebDriver package reference to v4.54.0.
@@ -19,5 +21,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Dynamic and dependent session configurations are executed after a session is created and don't affect the session.
 
-[Unreleased]: https://github.com/atata-framework/atata/compare/v4.0.1...HEAD
+[Unreleased]: https://github.com/atata-framework/atata/compare/v4.1.0...HEAD
+[4.1.0]: https://github.com/atata-framework/atata/compare/v4.0.1...v4.1.0
 [4.0.1]: https://github.com/atata-framework/atata/compare/v4.0.0...v4.0.1

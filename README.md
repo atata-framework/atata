@@ -15,7 +15,7 @@ Designed to minimize boilerplate, Atata enables clean, declarative test componen
 With customizable built-in logging, a unique event-driven trigger system, and a rich ecosystem of ready-to-use components,
 Atata provides a consistent foundation for building maintainable and scalable automated tests across different testing domains.
 
-- **[What's new in v4.0.0](https://atata.io/blog/2026/09/07/atata-framework-4-release/)**
+- **[What's new in v4.1.0](https://atata.io/blog/2026/12/04/atata-4.1.0-released/)**
 - **[Migrating to Atata 4](https://atata.io/upgrade/to-atata-4/)**
 
 *The package targets .NET 8.0 and .NET Framework 4.6.2.*
