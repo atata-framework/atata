@@ -4,10 +4,10 @@
     <LangVersion>14.0</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Authors>Yevgeniy Shunevych</Authors>
-    <Company>Yevgeniy Shunevych</Company>
+    <Authors>Yevhenii Shunevych</Authors>
+    <Company>Yevhenii Shunevych</Company>
     <Product>Atata Framework</Product>
-    <Copyright>© 2016-2026 Yevgeniy Shunevych</Copyright>
+    <Copyright>© 2016-2026 Yevhenii Shunevych</Copyright>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisLevel>10.0-Recommended</AnalysisLevel>
