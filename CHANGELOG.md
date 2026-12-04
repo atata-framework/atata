@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgrade Selenium.WebDriver package reference to v4.54.0.
 - Upgrade Atata.WebDriverExtras package reference to v4.1.0.
 
-### Fixes
+### Fixed
 
 - In `UriUtils.TryCreateAbsoluteUrl` method fix absolute URL detection for uppercase schemes.
 
