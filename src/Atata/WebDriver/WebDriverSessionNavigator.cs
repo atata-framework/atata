@@ -406,7 +406,7 @@ public sealed class WebDriverSessionNavigator
 
     private Uri CreateAbsoluteUriForNavigation(string? url)
     {
-        if (Uri.TryCreate(url, UriKind.Absolute, out Uri? absoluteUrl))
+        if (UriUtils.TryCreateAbsoluteUrl(url, out Uri? absoluteUrl))
             return absoluteUrl;
 
         if (!_session.IsNavigated && _session.BaseUrl is null)
@@ -433,7 +433,7 @@ public sealed class WebDriverSessionNavigator
     }
 
     private string? NormalizeAsAbsoluteUrlSafely(string? url) =>
-        url?.Length > 0 && !Uri.TryCreate(url, UriKind.Absolute, out _) && _session.BaseUrl != null
+        url?.Length > 0 && !UriUtils.TryCreateAbsoluteUrl(url, out _) && _session.BaseUrl != null
             ? UriUtils.Concat(_session.BaseUrl, url).ToString()
             : url;
 

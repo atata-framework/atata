@@ -5,18 +5,19 @@
 /// </summary>
 public static class UriUtils
 {
-    private static readonly Regex s_urlSchemaRegex = new("^[a-z]+://");
+    private static readonly Regex s_urlSchemaRegex = new("^[a-zA-Z]+://");
 
     /// <summary>
     /// Tries to create an absolute <see cref="Uri"/>.
+    /// The method first checks whether the URL string contains <c>://</c>,
+    /// which prevents possible URI issues on non-Windows platforms.
     /// </summary>
     /// <param name="urlString">The URL string.</param>
-    /// <param name="result">The result containing constructed <see cref="Uri"/>.</param>
+    /// <param name="result">The result containing constructed <see cref="Uri"/> or <see langword="null"/>.</param>
     /// <returns>
     /// A <see cref="bool"/> value that is <see langword="true"/> if the <see cref="Uri"/> was successfully created;
     /// otherwise, <see langword="false"/>.
     /// </returns>
-    [Obsolete("Use Uri.TryCreate(..., UriKind.Absolute, out ...) instead.")] // Obsolete since v4.1.0.
     public static bool TryCreateAbsoluteUrl(string? urlString, [NotNullWhen(true)] out Uri? result)
     {
         if (urlString != null && s_urlSchemaRegex.IsMatch(urlString))
